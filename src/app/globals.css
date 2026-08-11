@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f3efe6;
+  --fg: #1c2520;
+  --panel: #faf7f0;
+  --panel-hover: #efe9dc;
+  --border: #d5cbb8;
+  --muted: #6b736c;
+  --accent: #0f6b4c;
+  --accent-soft: #d8ebe2;
+  --background: var(--bg);
+  --foreground: var(--fg);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+.prose-doc h1,
+.prose-doc h2,
+.prose-doc h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  margin: 1.2em 0 0.4em;
+  line-height: 1.25;
+}
+
+.prose-doc h1 {
+  font-size: 1.75rem;
+}
+.prose-doc h2 {
+  font-size: 1.35rem;
+}
+.prose-doc h3 {
+  font-size: 1.1rem;
+}
+
+.prose-doc p {
+  margin: 0.7em 0;
+  line-height: 1.75;
+}
+
+.prose-doc ul,
+.prose-doc ol {
+  margin: 0.6em 0;
+  padding-left: 1.4em;
+}
+
+.prose-doc li {
+  margin: 0.25em 0;
+  line-height: 1.6;
+}
+
+.prose-doc code {
+  font-size: 0.9em;
+  background: var(--panel-hover);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.prose-doc pre {
+  background: #1c2520;
+  color: #f3efe6;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow: auto;
+  margin: 1em 0;
+}
+
+.prose-doc pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.prose-doc a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.prose-doc blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1em 0;
+  padding-left: 1em;
+  color: var(--muted);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
